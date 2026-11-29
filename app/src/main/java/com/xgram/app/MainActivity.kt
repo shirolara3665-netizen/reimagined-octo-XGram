@@ -112,6 +112,9 @@ blurView = BlurView(this).apply {
     setBackgroundColor(
         Color.argb(35, 255, 255, 255)
     )
+
+    setupWith(root)
+        .setBlurRadius(20f)
 }
 
         root.addView(
