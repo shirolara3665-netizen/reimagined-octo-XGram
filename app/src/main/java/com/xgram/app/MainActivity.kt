@@ -135,7 +135,9 @@ class MainActivity : Activity() {
                     setHintTextColor(gray)
                     setTextColor(white)
                     textSize = 15f
-                    singleLine = true
+                    
+setSingleLine(true)
+
                     background = bg(panel, 20)
                     setPadding(dp(15), 0, dp(15), 0)
                 }
