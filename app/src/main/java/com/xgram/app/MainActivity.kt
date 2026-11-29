@@ -81,10 +81,19 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(35), dp(20), dp(15))
-            setBackgroundColor(black)
-        }
+    orientation = LinearLayout.VERTICAL
+    setPadding(dp(20), dp(35), dp(20), dp(15))
+    setBackground(
+        GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(
+                Color.rgb(35, 45, 75),
+                Color.rgb(12, 12, 18),
+                Color.rgb(45, 35, 65)
+            )
+        )
+    )
+}
 
         header = label("XGram", 30f, white, true)
 
