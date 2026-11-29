@@ -97,21 +97,27 @@ class MainActivity : Activity() {
 
         header = label("XGram", 30f, white, true)
 
-        root.addView(
-            header,
-            LinearLayout.LayoutParams(-1, dp(60))
-        )
-root.addView(
-    blurView,
-    LinearLayout.LayoutParams(-1, dp(120))
-)
-        content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-        }
 blurView = BlurView(this).apply {
     setBackgroundColor(
         Color.argb(35, 255, 255, 255)
     )
+    setupWith(root)
+        .setBlurRadius(20f)
+}
+
+root.addView(
+    header,
+    LinearLayout.LayoutParams(-1, dp(60))
+)
+
+root.addView(
+    blurView,
+    LinearLayout.LayoutParams(-1, dp(120))
+)
+
+content = LinearLayout(this).apply {
+    orientation = LinearLayout.VERTICAL
+}
 
     setupWith(root)
         .setBlurRadius(20f)
