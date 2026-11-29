@@ -25,3 +25,7 @@ android {
         jvmTarget = "17"
     }
 }
+
+dependencies {
+    implementation("com.github.Dimezis:BlurView:version-2.0.3")
+} 
