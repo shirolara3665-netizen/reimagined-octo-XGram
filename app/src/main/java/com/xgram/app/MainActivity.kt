@@ -101,7 +101,10 @@ class MainActivity : Activity() {
             header,
             LinearLayout.LayoutParams(-1, dp(60))
         )
-
+root.addView(
+    blurView,
+    LinearLayout.LayoutParams(-1, dp(120))
+)
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
         }
