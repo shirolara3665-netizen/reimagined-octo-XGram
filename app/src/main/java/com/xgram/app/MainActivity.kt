@@ -122,6 +122,7 @@ content = LinearLayout(this).apply {
 
     setupWith(root)
         .setBlurRadius(20f)
+        .setBlurAutoUpdate(true)
 }
 
         root.addView(
