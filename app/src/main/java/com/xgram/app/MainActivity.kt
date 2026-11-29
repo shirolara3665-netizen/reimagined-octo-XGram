@@ -176,6 +176,46 @@ setSingleLine(true)
                 )
 
                 names.forEach { chat ->
+    val card = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(14), dp(8), dp(14), dp(8))
+        background = glassBackground()
+        setOnClickListener { openChat(chat.first) }
+    }
+
+    val avatar = TextView(this).apply {
+        text = chat.first.take(1)
+        textSize = 20f
+        setTextColor(white)
+        gravity = Gravity.CENTER
+        background = bg(blue, 50)
+    }
+
+    card.addView(
+        avatar,
+        LinearLayout.LayoutParams(dp(48), dp(48))
+    )
+
+    val details = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(12), 0, 0, 0)
+        addView(label(chat.first, 16f, white, true))
+        addView(label(chat.second, 13f, gray))
+    }
+
+    card.addView(
+        details,
+        LinearLayout.LayoutParams(0, -2, 1f)
+    )
+
+    content.addView(
+        card,
+        LinearLayout.LayoutParams(-1, dp(70)).apply {
+            bottomMargin = dp(9)
+        }
+    )
+}
                     val row = button("●     ${chat.first}\n       ${chat.second}") {
                         openChat(chat.first)
                     }
