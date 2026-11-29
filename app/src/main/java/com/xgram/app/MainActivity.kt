@@ -8,45 +8,43 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.widget.*
-import eightbitlab.com.blurview.BlurView
 
 class MainActivity : Activity() {
 
     private lateinit var root: LinearLayout
     private lateinit var content: LinearLayout
     private lateinit var header: TextView
-    private lateinit var blurView: BlurView
 
     private val white = Color.WHITE
     private val gray = Color.LTGRAY
-    private val blue = Color.rgb(75, 145, 255)
-    private val black = Color.rgb(12, 12, 18)
-    private val panel = Color.rgb(35, 35, 48)
+    private val blue = Color.rgb(100, 160, 255)
+    private val black = Color.rgb(12, 12, 22)
 
     private fun dp(value: Int): Int {
         return (value * resources.displayMetrics.density).toInt()
-    }
-
-    private fun bg(color: Int, radius: Int): GradientDrawable {
-        return GradientDrawable().apply {
-            setColor(color)
-            cornerRadius = dp(radius).toFloat()
-        }
     }
 
     private fun glassBackground(): GradientDrawable {
         return GradientDrawable(
             GradientDrawable.Orientation.TOP_BOTTOM,
             intArrayOf(
-                Color.argb(175, 75, 85, 115),
-                Color.argb(115, 35, 40, 65)
+                Color.argb(105, 150, 170, 220),
+                Color.argb(45, 70, 80, 120),
+                Color.argb(85, 120, 100, 160)
             )
         ).apply {
-            cornerRadius = dp(28).toFloat()
+            cornerRadius = dp(24).toFloat()
             setStroke(
                 dp(1),
-                Color.argb(90, 255, 255, 255)
+                Color.argb(110, 255, 255, 255)
             )
+        }
+    }
+
+    private fun bg(color: Int, radius: Int): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = dp(radius).toFloat()
         }
     }
 
@@ -80,46 +78,39 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        window.statusBarColor = black
+        window.navigationBarColor = black
+
         root = LinearLayout(this).apply {
-    orientation = LinearLayout.VERTICAL
-    setPadding(dp(20), dp(35), dp(20), dp(15))
-    setBackground(
-        GradientDrawable(
-            GradientDrawable.Orientation.TOP_BOTTOM,
-            intArrayOf(
-                Color.rgb(35, 45, 75),
-                Color.rgb(12, 12, 18),
-                Color.rgb(45, 35, 65)
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(30), dp(18), dp(15))
+            setBackground(
+                GradientDrawable(
+                    GradientDrawable.Orientation.TL_BR,
+                    intArrayOf(
+                        Color.rgb(35, 45, 80),
+                        Color.rgb(12, 12, 22),
+                        Color.rgb(55, 35, 75)
+                    )
+                )
             )
+        }
+
+        header = label("XGram", 30f, white, true).apply {
+            setPadding(dp(16), 0, dp(16), 0)
+            background = glassBackground()
+        }
+
+        root.addView(
+            header,
+            LinearLayout.LayoutParams(-1, dp(65)).apply {
+                bottomMargin = dp(16)
+            }
         )
-    )
-}
 
-        header = label("XGram", 30f, white, true)
-
-blurView = BlurView(this).apply {
-    setBackgroundColor(
-        Color.argb(35, 255, 255, 255)
-    )
-   
-}
-
-root.addView(
-    header,
-    LinearLayout.LayoutParams(-1, dp(60))
-)
-
-root.addView(
-    blurView,
-    LinearLayout.LayoutParams(-1, dp(120))
-)
-content = LinearLayout(this).apply {
-    orientation = LinearLayout.VERTICAL
-}
-
-blurView.setupWith(root)
-    .setBlurRadius(20f)
-    .setBlurAutoUpdate(true)
+        content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
 
         root.addView(
             content,
@@ -130,10 +121,10 @@ blurView.setupWith(root)
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             background = glassBackground()
+            setPadding(dp(4), dp(4), dp(4), dp(4))
         }
 
         listOf("Home", "Chats", "Calls", "Settings").forEach { page ->
-
             val item = label(page, 12f, white).apply {
                 gravity = Gravity.CENTER
                 setOnClickListener { showPage(page) }
@@ -141,13 +132,15 @@ blurView.setupWith(root)
 
             nav.addView(
                 item,
-                LinearLayout.LayoutParams(0, dp(58), 1f)
+                LinearLayout.LayoutParams(0, dp(54), 1f)
             )
         }
 
         root.addView(
             nav,
-            LinearLayout.LayoutParams(-1, dp(58))
+            LinearLayout.LayoutParams(-1, dp(62)).apply {
+                topMargin = dp(12)
+            }
         )
 
         setContentView(root)
