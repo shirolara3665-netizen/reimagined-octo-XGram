@@ -113,17 +113,13 @@ root.addView(
     blurView,
     LinearLayout.LayoutParams(-1, dp(120))
 )
-blurView.setupWith(root)
-    .setBlurRadius(20f)
-
 content = LinearLayout(this).apply {
     orientation = LinearLayout.VERTICAL
 }
 
-    setupWith(root)
-        .setBlurRadius(20f)
-        .setBlurAutoUpdate(true)
-}
+blurView.setupWith(root)
+    .setBlurRadius(20f)
+    .setBlurAutoUpdate(true)
 
         root.addView(
             content,
