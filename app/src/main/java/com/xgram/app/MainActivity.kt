@@ -101,8 +101,7 @@ blurView = BlurView(this).apply {
     setBackgroundColor(
         Color.argb(35, 255, 255, 255)
     )
-    setupWith(root)
-        .setBlurRadius(20f)
+   
 }
 
 root.addView(
@@ -114,6 +113,8 @@ root.addView(
     blurView,
     LinearLayout.LayoutParams(-1, dp(120))
 )
+blurView.setupWith(root)
+    .setBlurRadius(20f)
 
 content = LinearLayout(this).apply {
     orientation = LinearLayout.VERTICAL
