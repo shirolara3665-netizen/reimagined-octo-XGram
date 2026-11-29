@@ -32,6 +32,23 @@ class MainActivity : Activity() {
         }
     }
 
+private fun glassBackground(): GradientDrawable {
+    return GradientDrawable(
+        GradientDrawable.Orientation.TOP_BOTTOM,
+        intArrayOf(
+            Color.argb(175, 75, 85, 115),
+            Color.argb(115, 35, 40, 65)
+        )
+    ).apply {
+        cornerRadius = dp(28).toFloat()
+        setStroke(
+            dp(1),
+            Color.argb(90, 255, 255, 255)
+        )
+    }
+}
+
+
     private fun label(
         value: String,
         size: Float,
@@ -83,7 +100,7 @@ class MainActivity : Activity() {
         val nav = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            background = bg(panel, 28)
+            background = glassBackground()
         }
 
         listOf("Home", "Chats", "Calls", "Settings").forEach { page ->
