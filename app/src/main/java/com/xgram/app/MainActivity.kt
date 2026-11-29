@@ -105,6 +105,11 @@ class MainActivity : Activity() {
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
         }
+blurView = BlurView(this).apply {
+    setBackgroundColor(
+        Color.argb(35, 255, 255, 255)
+    )
+}
 
         root.addView(
             content,
