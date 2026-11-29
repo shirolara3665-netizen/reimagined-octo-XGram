@@ -15,6 +15,7 @@ class MainActivity : Activity() {
     private lateinit var root: LinearLayout
     private lateinit var content: LinearLayout
     private lateinit var header: TextView
+    private lateinit var blurView: BlurView
 
     private val white = Color.WHITE
     private val gray = Color.LTGRAY
