@@ -8,6 +8,8 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.widget.*
+import android.graphics.RenderEffect
+import android.graphics.Shader
 
 class MainActivity : Activity() {
 
