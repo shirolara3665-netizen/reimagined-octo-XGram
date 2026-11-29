@@ -7,7 +7,6 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
-import android.view.View
 import android.widget.*
 
 class MainActivity : Activity() {
@@ -22,8 +21,9 @@ class MainActivity : Activity() {
     private val black = Color.rgb(12, 12, 18)
     private val panel = Color.rgb(35, 35, 48)
 
-    private fun dp(value: Int): Int =
-        (value * resources.displayMetrics.density).toInt()
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
 
     private fun bg(color: Int, radius: Int): GradientDrawable {
         return GradientDrawable().apply {
@@ -32,22 +32,21 @@ class MainActivity : Activity() {
         }
     }
 
-private fun glassBackground(): GradientDrawable {
-    return GradientDrawable(
-        GradientDrawable.Orientation.TOP_BOTTOM,
-        intArrayOf(
-            Color.argb(175, 75, 85, 115),
-            Color.argb(115, 35, 40, 65)
-        )
-    ).apply {
-        cornerRadius = dp(28).toFloat()
-        setStroke(
-            dp(1),
-            Color.argb(90, 255, 255, 255)
-        )
+    private fun glassBackground(): GradientDrawable {
+        return GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(
+                Color.argb(175, 75, 85, 115),
+                Color.argb(115, 35, 40, 65)
+            )
+        ).apply {
+            cornerRadius = dp(28).toFloat()
+            setStroke(
+                dp(1),
+                Color.argb(90, 255, 255, 255)
+            )
+        }
     }
-}
-
 
     private fun label(
         value: String,
@@ -71,7 +70,7 @@ private fun glassBackground(): GradientDrawable {
         return label(value, 15f, white).apply {
             gravity = Gravity.CENTER
             setPadding(dp(12), dp(12), dp(12), dp(12))
-            background = bg(panel, 18)
+            background = glassBackground()
             setOnClickListener { action() }
         }
     }
@@ -86,7 +85,11 @@ private fun glassBackground(): GradientDrawable {
         }
 
         header = label("XGram", 30f, white, true)
-        root.addView(header, LinearLayout.LayoutParams(-1, dp(60)))
+
+        root.addView(
+            header,
+            LinearLayout.LayoutParams(-1, dp(60))
+        )
 
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -94,7 +97,7 @@ private fun glassBackground(): GradientDrawable {
 
         root.addView(
             content,
-            LinearLayout.LayoutParams( -1, 0, 1f)
+            LinearLayout.LayoutParams(-1, 0, 1f)
         )
 
         val nav = LinearLayout(this).apply {
@@ -104,10 +107,12 @@ private fun glassBackground(): GradientDrawable {
         }
 
         listOf("Home", "Chats", "Calls", "Settings").forEach { page ->
+
             val item = label(page, 12f, white).apply {
                 gravity = Gravity.CENTER
                 setOnClickListener { showPage(page) }
             }
+
             nav.addView(
                 item,
                 LinearLayout.LayoutParams(0, dp(58), 1f)
@@ -124,6 +129,7 @@ private fun glassBackground(): GradientDrawable {
     }
 
     private fun showPage(page: String) {
+
         header.text = when (page) {
             "Home" -> "XGram"
             else -> page
@@ -132,12 +138,25 @@ private fun glassBackground(): GradientDrawable {
         content.removeAllViews()
 
         when (page) {
+
             "Home" -> {
-                content.addView(label("Welcome to XGram", 22f, white, true))
-                content.addView(label("Your messages, all in one place.", 14f, gray))
 
                 content.addView(
-                    button("Open Chats") { showPage("Chats") },
+                    label("Welcome to XGram", 22f, white, true)
+                )
+
+                content.addView(
+                    label(
+                        "Your messages, all in one place.",
+                        14f,
+                        gray
+                    )
+                )
+
+                content.addView(
+                    button("Open Chats") {
+                        showPage("Chats")
+                    },
                     LinearLayout.LayoutParams(-1, dp(55)).apply {
                         topMargin = dp(25)
                     }
@@ -145,17 +164,18 @@ private fun glassBackground(): GradientDrawable {
             }
 
             "Chats" -> {
-                content.addView(label("Messages", 22f, white, true))
+
+                content.addView(
+                    label("Messages", 22f, white, true)
+                )
 
                 val search = EditText(this).apply {
                     hint = "Search chats"
                     setHintTextColor(gray)
                     setTextColor(white)
                     textSize = 15f
-                    
-setSingleLine(true)
-
-                    background = bg(panel, 20)
+                    setSingleLine(true)
+                    background = glassBackground()
                     setPadding(dp(15), 0, dp(15), 0)
                 }
 
@@ -176,65 +196,74 @@ setSingleLine(true)
                 )
 
                 names.forEach { chat ->
-    val card = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(14), dp(8), dp(14), dp(8))
-        background = glassBackground()
-        setOnClickListener { openChat(chat.first) }
-    }
 
-    val avatar = TextView(this).apply {
-        text = chat.first.take(1)
-        textSize = 20f
-        setTextColor(white)
-        gravity = Gravity.CENTER
-        background = bg(blue, 50)
-    }
-
-    card.addView(
-        avatar,
-        LinearLayout.LayoutParams(dp(48), dp(48))
-    )
-
-    val details = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        setPadding(dp(12), 0, 0, 0)
-        addView(label(chat.first, 16f, white, true))
-        addView(label(chat.second, 13f, gray))
-    }
-
-    card.addView(
-        details,
-        LinearLayout.LayoutParams(0, -2, 1f)
-    )
-
-    content.addView(
-        card,
-        LinearLayout.LayoutParams(-1, dp(70)).apply {
-            bottomMargin = dp(9)
-        }
-    )
-}
-                    val row = button("●     ${chat.first}\n       ${chat.second}") {
-                        openChat(chat.first)
+                    val card = LinearLayout(this).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        gravity = Gravity.CENTER_VERTICAL
+                        setPadding(dp(14), dp(8), dp(14), dp(8))
+                        background = glassBackground()
+                        setOnClickListener {
+                            openChat(chat.first)
+                        }
                     }
 
+                    val avatar = TextView(this).apply {
+                        text = chat.first.take(1)
+                        textSize = 20f
+                        setTextColor(white)
+                        gravity = Gravity.CENTER
+                        background = bg(blue, 50)
+                    }
+
+                    card.addView(
+                        avatar,
+                        LinearLayout.LayoutParams(dp(48), dp(48))
+                    )
+
+                    val details = LinearLayout(this).apply {
+                        orientation = LinearLayout.VERTICAL
+                        setPadding(dp(12), 0, 0, 0)
+
+                        addView(
+                            label(chat.first, 16f, white, true)
+                        )
+
+                        addView(
+                            label(chat.second, 13f, gray)
+                        )
+                    }
+
+                    card.addView(
+                        details,
+                        LinearLayout.LayoutParams(0, -2, 1f)
+                    )
+
                     content.addView(
-                        row,
+                        card,
                         LinearLayout.LayoutParams(-1, dp(70)).apply {
-                            bottomMargin = dp(8)
+                            bottomMargin = dp(9)
                         }
                     )
                 }
             }
 
             "Calls" -> {
-                content.addView(label("Recent Calls", 22f, white, true))
-                content.addView(label("No calls yet", 15f, gray))
+
+                content.addView(
+                    label("Recent Calls", 22f, white, true)
+                )
+
+                content.addView(
+                    label("No calls yet", 15f, gray)
+                )
+
                 content.addView(
                     button("Start a call") {
-                        Toast.makeText(this, "Call feature coming soon", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this,
+                            "Call feature coming soon",
+                            Toast.LENGTH_SHORT
+                        ).show()
                     },
                     LinearLayout.LayoutParams(-1, dp(55)).apply {
                         topMargin = dp(20)
@@ -243,7 +272,10 @@ setSingleLine(true)
             }
 
             "Settings" -> {
-                content.addView(label("Settings", 22f, white, true))
+
+                content.addView(
+                    label("Settings", 22f, white, true)
+                )
 
                 listOf(
                     "My Profile",
@@ -252,9 +284,14 @@ setSingleLine(true)
                     "Appearance",
                     "About XGram"
                 ).forEach { setting ->
+
                     content.addView(
                         button(setting) {
-                            Toast.makeText(this, "$setting coming soon", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(
+                                this,
+                                "$setting coming soon",
+                                Toast.LENGTH_SHORT
+                            ).show()
                         },
                         LinearLayout.LayoutParams(-1, dp(55)).apply {
                             topMargin = dp(10)
@@ -266,10 +303,22 @@ setSingleLine(true)
     }
 
     private fun openChat(name: String) {
+
         content.removeAllViews()
         header.text = name
 
-        content.addView(label("Chat with $name", 20f, white, true))
+        content.addView(
+            button("← Back to Chats") {
+                showPage("Chats")
+            },
+            LinearLayout.LayoutParams(-1, dp(48)).apply {
+                bottomMargin = dp(12)
+            }
+        )
+
+        content.addView(
+            label("Chat with $name", 20f, white, true)
+        )
 
         val messages = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -284,17 +333,22 @@ setSingleLine(true)
             hint = "Message..."
             setHintTextColor(gray)
             setTextColor(white)
-            background = bg(panel, 22)
+            setSingleLine(true)
+            background = glassBackground()
             setPadding(dp(15), 0, dp(15), 0)
         }
 
         val send = button("Send") {
+
             val message = input.text.toString().trim()
+
             if (message.isNotEmpty()) {
+
                 messages.addView(
                     label("You: $message", 15f, white),
                     LinearLayout.LayoutParams(-1, dp(45))
                 )
+
                 input.text.clear()
             }
         }
@@ -302,8 +356,16 @@ setSingleLine(true)
         val bar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            addView(input, LinearLayout.LayoutParams(0, dp(52), 1f))
-            addView(send, LinearLayout.LayoutParams(dp(85), dp(52)))
+
+            addView(
+                input,
+                LinearLayout.LayoutParams(0, dp(52), 1f)
+            )
+
+            addView(
+                send,
+                LinearLayout.LayoutParams(dp(85), dp(52))
+            )
         }
 
         content.addView(bar)
